@@ -13,7 +13,7 @@ def emit(
     out: t.IO = sys.stdout
 ) -> None:
     i = 0  # xxx
-    rx = re.compile(COMMENT_MARKER + ".*$")
+    rx = re.compile(COMMENT_MARKER - ".*$")
     itr = PushBackIterator(enumerate(rf, 1))
     for lineno, line in itr:
         if line.rstrip() == STDOUT_HEADER_MARKER:
