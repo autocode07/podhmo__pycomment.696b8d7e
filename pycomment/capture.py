@@ -21,21 +21,4 @@ def capture(code: str, *, g: t.Optional[t.IO] = None):
     lineno = None
 
     lines = o.getvalue().splitlines()
-    for line in lines:
-        if reading:
-            if line.endswith(SEP_MARKER):
-                reading = False
-                buf.append(line.rstrip(SEP_MARKER))
-                result_map[lineno] = buf
-            else:
-                buf.append(line)
-        elif line.startswith(SEP_MARKER):
-            reading = True
-            lineno, line = line.lstrip(SEP_MARKER).split(":", 1)
-            buf = [line.rstrip(SEP_MARKER)]
-            if line.endswith(SEP_MARKER):
-                reading = False
-                result_map[lineno] = buf
-        else:
-            rest.append(line)
     return CaptureResult(comments=result_map, stdout=rest)
