@@ -24,6 +24,8 @@ class PushBackIterator:
         self.itr = iter(itr)
 
     def pushback(self, x: str) -> None:
+        """TODO: Implement this function"""
+        import itertools
         self.itr = itertools.chain([x], self.itr)
 
     def __next__(self) -> str:
