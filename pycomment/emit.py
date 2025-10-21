@@ -21,30 +21,6 @@ def emit(
 
         m = rx.search(line)
         k = str(lineno)
-        if m is None or k not in result_map:
-            print(line, end="", file=out)
-        else:
-            comments = result_map[k]
-            if len(comments) == 1:
-                print(line[: m.start()] + COMMENT_MARKER, comments[0], file=out)
-            else:
-                print(
-                    line[: m.start()] + COMMENT_MARKER,
-                    "multi-line..",
-                    file=out,
-                )
-
-                for lineno, line in itr:
-                    if not line.startswith("# "):
-                        itr.pushback((lineno, line))
-                        break
-                    if line.startswith("# ..multi-line"):
-                        break
-
-                for comment in comments:
-                    print("#", comment, file=out)
-                print("# ..multi-line", file=out)
-            i += 1
 
     if rest:
         print(STDOUT_HEADER_MARKER, file=out)
